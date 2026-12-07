@@ -1,0 +1,350 @@
+{
+ "tau_cl": {
+  "value": "80",
+  "source": "gamma_margins.json:base.cluster_Rk100_N8_Lc500_weighted.tau_power_s"
+ },
+ "tau_trunk": {
+  "value": "43",
+  "source": "trunk.json:L0=5|delta=0.015.tau_power_s"
+ },
+ "trunk_ratio": {
+  "value": "1,9",
+  "source": "gamma_margins.json:base…weighted.tau_power_s / trunk.json:L0=5|delta=0.015"
+ },
+ "tau95_cl": {
+  "value": "66",
+  "source": "gamma_margins.json:base.cluster_Rk100_N8_Lc500_weighted.tau_95_s"
+ },
+ "g95_cl": {
+  "value": "0,82",
+  "source": "gamma_margins.json:base.cluster_Rk100_N8_Lc500_weighted.gamma_95"
+ },
+ "g95_sg": {
+  "value": "0,86",
+  "source": "gamma_margins.json:base.single_R5km_N8_Lc500.gamma_95"
+ },
+ "cut95_cl": {
+  "value": "18",
+  "source": "1 – gamma_margins.json:base…weighted.gamma_95"
+ },
+ "ratio_cl_sg": {
+  "value": "105",
+  "source": "gamma_margins.json:base: cluster weighted tau_power_s / single tau_power_s"
+ },
+ "eq_pct": {
+  "value": "7",
+  "source": "1 – gamma_margins.json:base…equal.tau_power_s / …weighted.tau_power_s"
+ },
+ "over_cl": {
+  "value": "49",
+  "source": "gamma_margins.json:base.cluster…weighted.at_sigma_power.frac_over_thr"
+ },
+ "over_sg": {
+  "value": "51",
+  "source": "gamma_margins.json:base.single_R5km_N8_Lc500.at_sigma_power.frac_over_thr"
+ },
+ "pc_cl_lo": {
+  "value": "0,60",
+  "source": "gamma_margins.json:base.cluster…weighted.at_sigma_power.p05"
+ },
+ "pc_cl_hi": {
+  "value": "1,45",
+  "source": "gamma_margins.json:base.cluster…weighted.at_sigma_power.p95"
+ },
+ "alpha_sig_sg": {
+  "value": "0,125",
+  "source": "39 · gamma_margins.json:base.single_R5km_N8_Lc500.sigma_power_mK"
+ },
+ "alpha_sig_cl": {
+  "value": "13,1",
+  "source": "39 · gamma_margins.json:base…weighted.sigma_power_mK"
+ },
+ "beta_kcl": {
+  "value": "1,45",
+  "source": "quad.beta(8, 0.2, 1 дБ)"
+ },
+ "beta_k10": {
+  "value": "0,75",
+  "source": "beta_table.csv: N=8, kappa=10"
+ },
+ "neff": {
+  "value": "5,95",
+  "source": "cluster_grid_point.json:effective_N_weighted_mean"
+ },
+ "wmax": {
+  "value": "0,29",
+  "source": "cluster_grid_point.json:max_weight_mean"
+ },
+ "spread": {
+  "value": "12,8",
+  "source": "cluster_grid_point.json:amplitude_spread_dB_median_max_over_min"
+ },
+ "chk_l": {
+  "value": "0,80186",
+  "source": "gamma_margins.json:check_quad.E_eta_layouts"
+ },
+ "chk_q": {
+  "value": "0,80199",
+  "source": "gamma_margins.json:check_quad.E_eta_quad"
+ },
+ "chk_mc": {
+  "value": "0,80187 ± 0,00018",
+  "source": "criteria_check.json:MC_vs_quad.MC_mean ± MC_std_of_mean"
+ },
+ "lim_mc": {
+  "value": "0,97505",
+  "source": "beta_asymptotics.json:asymptotic_check.0.00313.E_eta_MC_codeLcorr1e6km"
+ },
+ "lim_an": {
+  "value": "0,97508",
+  "source": "beta_asymptotics.json:asymptotic_check.0.00313.E_eta_analytic"
+ },
+ "lim_tinf": {
+  "value": "2,57",
+  "source": "beta_asymptotics.json:asymptotic_sigma_star.power_analytic.tau_s"
+ },
+ "lim_t500": {
+  "value": "0,768",
+  "source": "gamma_margins.json:base.single_R5km_N8_Lc500.tau_power_s"
+ },
+ "lim_ratio": {
+  "value": "3,3",
+  "source": "beta_asymptotics.json:asymptotic_sigma_star.power_analytic.tau_s / gamma_margins.json:base.single.tau_power_s"
+ },
+ "small_lo": {
+  "value": "7,4",
+  "source": "beta_table.csv: N=8, min |rel_err_small_A|"
+ },
+ "small_hi": {
+  "value": "17,6",
+  "source": "beta_table.csv: N=8, max |rel_err_small_A|"
+ },
+ "beta_0": {
+  "value": "2,49",
+  "source": "beta_table.csv: N=8, kappa=0"
+ },
+ "beta_1": {
+  "value": "0,94",
+  "source": "beta_table.csv: N=8, kappa=1"
+ },
+ "beta_10": {
+  "value": "0,75",
+  "source": "beta_table.csv: N=8, kappa=10"
+ },
+ "beta_inf": {
+  "value": "0,74",
+  "source": "beta_table.csv: N=8, kappa=1e5"
+ },
+ "beta_N4": {
+  "value": "0,82",
+  "source": "beta_table.csv: N=4, kappa=10"
+ },
+ "beta_N32": {
+  "value": "0,70",
+  "source": "beta_table.csv: N=32, kappa=10"
+ },
+ "cubic": {
+  "value": "4,8·10⁻³",
+  "source": "dispersion_misc.json:cubic_phase_rad_per_km"
+ },
+ "thr_cl": {
+  "value": "56 / 80 / 120 / 157",
+  "source": "gamma_margins.json:threshold.cluster|{0.5,1,2,3}.tau_power_s"
+ },
+ "thr_sg": {
+  "value": "0,54 / 0,77 / 1,11 / 1,40",
+  "source": "gamma_margins.json:threshold.single|{0.5,1,2,3}.tau_power_s"
+ },
+ "thr_ratio": {
+  "value": "1,4",
+  "source": "gamma_margins.json:threshold.cluster|1.0 / cluster|0.5 (tau_power_s)"
+ },
+ "thr_g05": {
+  "value": "0,82",
+  "source": "gamma_margins.json:threshold.cluster|0.5.gamma_95"
+ },
+ "thr_g3": {
+  "value": "0,78",
+  "source": "gamma_margins.json:threshold.cluster|3.0.gamma_95"
+ },
+ "alpha_cl": {
+  "value": "101 / 80 / 67",
+  "source": "tau* ∝ 1/alpha (dispersion_misc.json:F1_note) · gamma_margins.json:base…weighted.tau_power_s"
+ },
+ "alpha_sg": {
+  "value": "0,96 / 0,77 / 0,64",
+  "source": "tau* ∝ 1/alpha · gamma_margins.json:base.single.tau_power_s"
+ },
+ "rk_s": {
+  "value": "187 / 80 / 34",
+  "source": "gamma_margins.json:cluster_Rk.{0.05,0.1,0.2}.tau_power_s"
+ },
+ "k_pct": {
+  "value": "13",
+  "source": "1 – trunk.json:k=1.5.tau_power_s / k=1.3.tau_power_s"
+ },
+ "n_pct": {
+  "value": "14",
+  "source": "1 – gamma_margins.json:grid_gamma95 cluster Lc=0.5 N=16 / N=4 (tau_power_s)"
+ },
+ "lc_ratio": {
+  "value": "2,0",
+  "source": "gamma_margins.json:grid_gamma95 cluster N=8 Lc=2.0 / Lc=0.1 (tau_power_s)"
+ },
+ "lc_ratio_sg": {
+  "value": "1,08",
+  "source": "gamma_margins.json:grid_gamma95 single N=8 Lc=2.0 / Lc=0.1 (tau_power_s)"
+ },
+ "delta5": {
+  "value": "3,9",
+  "source": "trunk.json:L0=20|delta=0.05.tau_power_s"
+ },
+ "delta15_20": {
+  "value": "6,3",
+  "source": "gamma_margins.json:base…weighted.tau_power_s / trunk.json:L0=20|delta=0.015.tau_power_s"
+ },
+ "reg_air_smf": {
+  "value": "12,5–16,9 мин",
+  "source": "regimes_point.json:cluster|power|SMF-28.{tau_c=120,730}.median"
+ },
+ "reg_gnd_smf": {
+  "value": "5,7–36,9 ч",
+  "source": "regimes_point.json:cluster|power|SMF-28.{подземный консерв., базовый}.median"
+ },
+ "abs_air": {
+  "value": "12,5–16,9 мин и 9,2–13,6 мин",
+  "source": "regimes_point.json:cluster|{power,p95}|SMF-28.{tau_c=120,730}.median"
+ },
+ "abs_ground": {
+  "value": "5,7–36,9 ч и 4,7–30,1 ч",
+  "source": "regimes_point.json:cluster|{power,p95}|SMF-28.{подземный}.median"
+ },
+ "etsi_cl": {
+  "value": "80 и 66 с",
+  "source": "regimes_point.json:cluster|{power,p95}|SMF-28.ETSI_s"
+ },
+ "etsi_sg": {
+  "value": "0,77 и 0,66 с",
+  "source": "regimes_point.json:single|{power,p95}|SMF-28.ETSI_s"
+ },
+ "reg_sg": {
+  "value": "4,4–8,7 с (воздушный кабель) и 3,3–21,1 мин (подземный)",
+  "source": "regimes_point.json:single|power|SMF-28.{…}.median"
+ },
+ "reg_ratio": {
+  "value": "105–170",
+  "source": "regimes_point.json:ratio_cluster_to_single_power_SMF28"
+ },
+ "sob_calls": {
+  "value": "2 816 / 22 528 / 90 112",
+  "source": "sobol_power_m{8,11,13}_n500.json:n_model_calls"
+ },
+ "sob_R": {
+  "value": "0,82 / 0,81 / 0,81 (95 % ДИ при $2^{13}$: 0,79–0,83)",
+  "source": "sobol_power_m*.json:ST[Rk], ST_lo, ST_hi"
+ },
+ "sob_L": {
+  "value": "0,16 / 0,16 / 0,16 (ДИ 0,15–0,16)",
+  "source": "sobol_power_m*.json:ST[Lc], ST_lo, ST_hi"
+ },
+ "sob_R13": {
+  "value": "0,81",
+  "source": "sobol_power_m13_n500.json:ST[Rk]"
+ },
+ "extr_pw": {
+  "value": "94",
+  "source": "regimes_point.json:cluster|power|SMF-28.Подземный, базовый грунт.frac_extrapolated"
+ },
+ "extr_95": {
+  "value": "72",
+  "source": "regimes_point.json:cluster|p95|SMF-28.Подземный, базовый грунт.frac_extrapolated"
+ },
+ "sob_small": {
+  "value": "0,015",
+  "source": "sobol_power_m13_n500.json:max ST[N,k,f,h,gamma,w]"
+ },
+ "sob_sum": {
+  "value": "1,00",
+  "source": "sobol_power_m13_n500.json:sum_S1"
+ },
+ "sob_Rvar": {
+  "value": "0,54",
+  "source": "sobol_power_m13_n500.json:analytic_var_share.Rk"
+ },
+ "sob_RL": {
+  "value": "0,97",
+  "source": "sobol_power_m13_n500.json:S1[Rk]+S1[Lc]"
+ },
+ "sob_f_an": {
+  "value": "0,0055",
+  "source": "sobol_power_m13_n500.json:analytic_var_share.f"
+ },
+ "sob_k_an": {
+  "value": "0,0057",
+  "source": "sobol_power_m13_n500.json:analytic_var_share.k"
+ },
+ "sob_f_s1": {
+  "value": "0,0055",
+  "source": "sobol_power_m13_n500.json:S1[f]"
+ },
+ "sob_k_s1": {
+  "value": "0,0057",
+  "source": "sobol_power_m13_n500.json:S1[k]"
+ },
+ "pn_sat_e": {
+  "value": "7,3·10⁻³ рад²",
+  "source": "phase_noise.json:sigma2_saturation_2intS.electronic"
+ },
+ "pn_sat_p": {
+  "value": "8,8·10⁻⁶ рад²",
+  "source": "phase_noise.json:sigma2_saturation_2intS.photonic"
+ },
+ "pn_44_e": {
+  "value": "0,0072",
+  "source": "phase_noise.json:check_section53_44km.electronic.fine_pair_loss_dB"
+ },
+ "pn_44_p": {
+  "value": "2,1·10⁻⁶",
+  "source": "phase_noise.json:check_section53_44km.photonic.fine_pair_loss_dB"
+ },
+ "vib_1": {
+  "value": "0,033",
+  "source": "dispersion_misc.json:F5_vibration.single_R5|tau=1.0.mech_delay_ps_per_km"
+ },
+ "vib_76": {
+  "value": "0,28",
+  "source": "dispersion_misc.json:F5_vibration…tau=76.0.mech_delay_ps_per_km"
+ },
+ "vib_600": {
+  "value": "1,95",
+  "source": "dispersion_misc.json:F5_vibration…tau=600.0.mech_delay_ps_per_km"
+ },
+ "vib_ratio_sg": {
+  "value": "2,3",
+  "source": "dispersion_misc.json:F5_vibration…tau=76 / (39·gamma_margins.json:base.single.sigma_power_mK)"
+ },
+ "vib_ratio_cl_lo": {
+  "value": "0,25",
+  "source": "dispersion_misc.json:tau=1 / (39·gamma_margins.json:base…weighted.sigma_power_mK)"
+ },
+ "vib_ratio_cl_hi": {
+  "value": "15",
+  "source": "dispersion_misc.json:tau=600 / (39·gamma_margins.json:base…weighted.sigma_power_mK)"
+ },
+ "vib_ratio_cl_76": {
+  "value": "2,2",
+  "source": "dispersion_misc.json:tau=76 / (39·gamma_margins.json:base…weighted.sigma_power_mK)"
+ },
+ "vib_phase": {
+  "value": "0,01",
+  "source": "dispersion_misc.json:F5_vibration.cluster_Rk100|tau=76.0.phase_rad_for_rms_length_diff"
+ },
+ "rf_cl": {
+  "value": "0,22",
+  "source": "dispersion_misc.json:rf_diff_dB_cluster_branches_0.56km"
+ },
+ "rf_sg": {
+  "value": "17,6",
+  "source": "dispersion_misc.json:rf_diff_dB_single_tier_44km"
+ }
+}

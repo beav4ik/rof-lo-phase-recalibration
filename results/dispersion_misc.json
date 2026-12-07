@@ -1,0 +1,252 @@
+{
+ "first_null_m_D16": 210.8285935322743,
+ "first_null_m_D17": 198.42691155978758,
+ "first_null_m_D18": 187.40319425091045,
+ "fade_dB_at_m": {
+  "50": -0.6989432914363092,
+  "100": -3.064720606233433,
+  "150": -8.54168329547286,
+  "198": -49.422872156212605,
+  "250": -8.023800915347417,
+  "300": -2.851046100421413,
+  "400": -0.002694226445316625,
+  "500": -3.2893113834516052
+ },
+ "null_spacing_m": 396.85382311957517,
+ "fraction_of_length_where_fade_below_-3dB": 0.5047476261869065,
+ "tone_spacing_nm": 1.089887324650442,
+ "dispersive_group_delay_diff_ps_per_km": 18.528084519057515,
+ "beta3_s3_per_m": 1.8534661171256826e-40,
+ "cubic_phase_rad_per_km": 0.004818698342117897,
+ "laser_linewidth_phase_noise": {
+  "0.1": {
+   "dtau_disp_ps": 1.852808451905751,
+   "var_rad2_dnu10kHz": 1.164153884203237e-07,
+   "var_rad2_dnu100kHz": 1.1641538842032369e-06,
+   "var_rad2_dnu1000kHz": 1.1641538842032369e-05
+  },
+  "0.3": {
+   "dtau_disp_ps": 5.558425355717254,
+   "var_rad2_dnu10kHz": 3.4924616526097116e-07,
+   "var_rad2_dnu100kHz": 3.492461652609711e-06,
+   "var_rad2_dnu1000kHz": 3.4924616526097115e-05
+  },
+  "5": {
+   "dtau_disp_ps": 92.64042259528756,
+   "var_rad2_dnu10kHz": 5.820769421016185e-06,
+   "var_rad2_dnu100kHz": 5.820769421016185e-05,
+   "var_rad2_dnu1000kHz": 0.0005820769421016186
+  },
+  "20": {
+   "dtau_disp_ps": 370.56169038115024,
+   "var_rad2_dnu10kHz": 2.328307768406474e-05,
+   "var_rad2_dnu100kHz": 0.0002328307768406474,
+   "var_rad2_dnu1000kHz": 0.0023283077684064742
+  },
+  "63": {
+   "dtau_disp_ps": 1167.2693247006232,
+   "var_rad2_dnu10kHz": 7.334169470480392e-05,
+   "var_rad2_dnu100kHz": 0.0007334169470480392,
+   "var_rad2_dnu1000kHz": 0.007334169470480392
+  }
+ },
+ "note_linewidth": "ширина линии лазера 10 кГц–1 МГц – допущение авторов (диапазон от внешних резонаторов до DFB); var(phi(t)-phi(t-dtau)) = 2 pi dnu dtau для лоренцевой линии",
+ "asym_scheme_ratio_dD_to_alpha_dl0_0.01nm_per_K": 1.2855081265107778e-05,
+ "asym_scheme_ratio_dD_to_alpha_dl0_0.03nm_per_K": 3.856524379532333e-05,
+ "asym_scheme_ratio_dD_to_alpha_dl0_0.1nm_per_K": 0.00012855081265107779,
+ "asym_scheme_ratio_check_alpha_s_per_m_K": 3.9e-14,
+ "rf_power_slope_dB_per_km": 0.4,
+ "rf_diff_dB_cluster_branches_0.56km": 0.22400000000000003,
+ "rf_diff_dB_single_tier_44km": 17.6,
+ "F3_threshold": {
+  "0.5": {
+   "single_meandB_s": 0.5307726433728662,
+   "cluster100_meandB_s": 54.06276465914905,
+   "single_power_s": 0.537191980292312,
+   "cluster100_power_s": 55.4765051005689,
+   "single_p95_s": 0.35404727819504506,
+   "cluster100_p95_s": 32.50111469362168
+  },
+  "0.75": {
+   "single_meandB_s": 0.6495961205541974,
+   "cluster100_meandB_s": 66.0779170479532,
+   "single_power_s": 0.6614093907818612,
+   "cluster100_power_s": 68.72611615368865,
+   "single_p95_s": 0.4333941875422231,
+   "cluster100_p95_s": 39.77036872547657
+  },
+  "1.0": {
+   "single_meandB_s": 0.7497059851144678,
+   "cluster100_meandB_s": 76.15929746790384,
+   "single_power_s": 0.7679296614070179,
+   "cluster100_power_s": 80.31256257124286,
+   "single_p95_s": 0.500150769183209,
+   "cluster100_p95_s": 45.853297446514794
+  },
+  "1.5": {
+   "single_meandB_s": 0.9178383209544299,
+   "cluster100_meandB_s": 93.05831980935417,
+   "single_power_s": 0.9515099439826395,
+   "cluster100_power_s": 100.91647005850473,
+   "single_p95_s": 0.6120166210702013,
+   "cluster100_p95_s": 56.046814438757934
+  },
+  "2.0": {
+   "single_meandB_s": 1.0602906542369415,
+   "cluster100_meandB_s": 107.62118335255906,
+   "single_power_s": 1.1126306386517901,
+   "cluster100_power_s": 119.86953044511003,
+   "single_p95_s": 0.7064629970829104,
+   "cluster100_p95_s": 64.63178757306993
+  },
+  "2.5": {
+   "single_meandB_s": 1.186901213562391,
+   "cluster100_meandB_s": 121.10987234571338,
+   "single_power_s": 1.261133331823149,
+   "cluster100_power_s": 138.29606760639183,
+   "single_p95_s": 0.7900895816206011,
+   "cluster100_p95_s": 72.13616339484946
+  },
+  "3.0": {
+   "single_meandB_s": 1.3027668912321968,
+   "cluster100_meandB_s": 133.9341111920141,
+   "single_power_s": 1.4024056155507507,
+   "cluster100_power_s": 156.93390142711326,
+   "single_p95_s": 0.8665954252298967,
+   "cluster100_p95_s": 78.97380981085753
+  }
+ },
+ "F1_alpha": {
+  "31.2": {
+   "single_s": 0.9371324813944963,
+   "cluster100_s": 95.19912183486235
+  },
+  "39.0": {
+   "single_s": 0.7497059851144678,
+   "cluster100_s": 76.15929746790384
+  },
+  "46.8": {
+   "single_s": 0.6247549875953863,
+   "cluster100_s": 63.46608122320454
+  }
+ },
+ "F1_note": "tau* ∝ 1/alpha точно (sigma* alpha = const), поэтому +-20 % по alpha дают tau*/1,2 и tau*/0,8 (-17 %, +25 %)",
+ "F5_vibration": {
+  "rms_branch_length_difference_km_cluster100": 0.04360911505439963,
+  "single_R5|tau=1.0": {
+   "mech_delay_ps_per_km": 0.032552083333333336,
+   "thermal_critical_ps_per_km": 0.1221558,
+   "ratio": 0.26648004706557804,
+   "phase_rad_for_rms_length_diff": 0.13908092476829811
+  },
+  "single_R5|tau=10.0": {
+   "mech_delay_ps_per_km": 0.10293872591693944,
+   "thermal_critical_ps_per_km": 0.1221558,
+   "ratio": 0.8426838997160957,
+   "phase_rad_for_rms_length_diff": 0.4398125013503482
+  },
+  "single_R5|tau=76.0": {
+   "mech_delay_ps_per_km": 0.2837824833034292,
+   "thermal_critical_ps_per_km": 0.1221558,
+   "ratio": 2.3231191912576334,
+   "phase_rad_for_rms_length_diff": 1.212479392078389
+  },
+  "single_R5|tau=600.0": {
+   "mech_delay_ps_per_km": 1.9531250000000002,
+   "thermal_critical_ps_per_km": 0.1221558,
+   "ratio": 15.988802823934682,
+   "phase_rad_for_rms_length_diff": 8.344855486097888
+  },
+  "cluster_Rk100|tau=1.0": {
+   "mech_delay_ps_per_km": 0.032552083333333336,
+   "thermal_critical_ps_per_km": 12.375885838534375,
+   "ratio": 0.002630283097148248,
+   "phase_rad_for_rms_length_diff": 0.0012130392100186023
+  },
+  "cluster_Rk100|tau=10.0": {
+   "mech_delay_ps_per_km": 0.10293872591693944,
+   "thermal_critical_ps_per_km": 12.375885838534375,
+   "ratio": 0.008317685478030398,
+   "phase_rad_for_rms_length_diff": 0.0038359667947501256
+  },
+  "cluster_Rk100|tau=76.0": {
+   "mech_delay_ps_per_km": 0.2837824833034292,
+   "thermal_critical_ps_per_km": 12.375885838534375,
+   "ratio": 0.02293027642674477,
+   "phase_rad_for_rms_length_diff": 0.010575030662046996
+  },
+  "cluster_Rk100|tau=600.0": {
+   "mech_delay_ps_per_km": 1.9531250000000002,
+   "thermal_critical_ps_per_km": 12.375885838534375,
+   "ratio": 0.1578169858288949,
+   "phase_rad_for_rms_length_diff": 0.07278235260111615
+  }
+ },
+ "F5_PMD": {
+  "PMD=0.1|L=0.3": {
+   "DGD_ps": 0.05477225575051661,
+   "phase_bound_rad": 0.046803615629891084,
+   "loss_dB_if_rms_phase_is_bound": 0.009513561269443296
+  },
+  "PMD=0.1|L=5.0": {
+   "DGD_ps": 0.223606797749979,
+   "phase_bound_rad": 0.19107496068430777,
+   "loss_dB_if_rms_phase_is_bound": 0.1585593544907232
+  },
+  "PMD=0.1|L=7.0": {
+   "DGD_ps": 0.2645751311064591,
+   "phase_bound_rad": 0.22608294239219742,
+   "loss_dB_if_rms_phase_is_bound": 0.22198309628701232
+  },
+  "PMD=0.1|L=20.0": {
+   "DGD_ps": 0.447213595499958,
+   "phase_bound_rad": 0.38214992136861553,
+   "loss_dB_if_rms_phase_is_bound": 0.6342374179628927
+  },
+  "PMD=0.1|L=63.0": {
+   "DGD_ps": 0.7937253933193773,
+   "phase_bound_rad": 0.6782488271765923,
+   "loss_dB_if_rms_phase_is_bound": 1.9978478665831116
+  },
+  "PMD=0.2|L=0.3": {
+   "DGD_ps": 0.10954451150103323,
+   "phase_bound_rad": 0.09360723125978217,
+   "loss_dB_if_rms_phase_is_bound": 0.03805424507777339
+  },
+  "PMD=0.2|L=5.0": {
+   "DGD_ps": 0.447213595499958,
+   "phase_bound_rad": 0.38214992136861553,
+   "loss_dB_if_rms_phase_is_bound": 0.6342374179628927
+  },
+  "PMD=0.2|L=7.0": {
+   "DGD_ps": 0.5291502622129182,
+   "phase_bound_rad": 0.45216588478439484,
+   "loss_dB_if_rms_phase_is_bound": 0.8879323851480496
+  },
+  "PMD=0.2|L=20.0": {
+   "DGD_ps": 0.894427190999916,
+   "phase_bound_rad": 0.7642998427372311,
+   "loss_dB_if_rms_phase_is_bound": 2.53694967185157
+  },
+  "PMD=0.2|L=63.0": {
+   "DGD_ps": 1.5874507866387546,
+   "phase_bound_rad": 1.3564976543531846,
+   "loss_dB_if_rms_phase_is_bound": 7.991391466332447
+  }
+ },
+ "F5_laser_wavelength_drift_phase_rad": {
+  "dlam=1pm|cluster_rms_diff": 0.0006334975970401148,
+  "dlam=1pm|cluster_max_0.56": 0.008134965680911552,
+  "dlam=1pm|single_R5_7km": 0.1016870710113944,
+  "dlam=1pm|single_R45_44km": 0.6391758749287647,
+  "dlam=10pm|cluster_rms_diff": 0.006334975970401149,
+  "dlam=10pm|cluster_max_0.56": 0.08134965680911552,
+  "dlam=10pm|single_R5_7km": 1.016870710113944,
+  "dlam=10pm|single_R45_44km": 6.391758749287647,
+  "dlam=100pm|cluster_rms_diff": 0.0633497597040115,
+  "dlam=100pm|cluster_max_0.56": 0.8134965680911552,
+  "dlam=100pm|single_R5_7km": 10.168707101139441,
+  "dlam=100pm|single_R45_44km": 63.91758749287648
+ },
+ "F5_laser_note": "при гетеродинировании двух тонов от одного лазера дрейф частоты лазера общий; в разность ветвей он входит только через дисперсию: phi = 2 pi f D dL dlam"
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.npz
+*.log
+.venv/
+venv/
+cache/
+results_check/
+data/raw/

@@ -1,0 +1,1712 @@
+{
+ "meta": {
+  "note": "Приближённый пересчёт табл. 4 масштабированием по sigma*; ряды температуры не использовались",
+  "v_K_per_min": 0.5,
+  "MK_per_s": 4.166666666666667,
+  "alpha_ratio": 10.54054054054054
+ },
+ "sigma_star_old_mK": {
+  "single|power": 3.1990747135025805,
+  "single|p95": 2.7495674200795546,
+  "cluster|power": 335.319289671948,
+  "cluster|p95": 273.7104251792341
+ },
+ "sigma_star_new_mK_integralB": {
+  "cluster|power": 429.7763739548912,
+  "cluster|p95": 335.1503286035481,
+  "single|power": 8.418830104903455,
+  "single|p95": 7.488518817243264
+ },
+ "sigma_star_new_mK_point_cluster": {
+  "cluster|power": 335.31928967130517,
+  "cluster|p95": 273.710425125605
+ },
+ "sigma_star_new_mK_L0_5km_delta1p5": {
+  "cluster|power": 190.49223562109734,
+  "cluster|p95": 177.16477437152867
+ },
+ "sigma_ratio_new_old": {
+  "single|power": 2.6316453533796667,
+  "single|p95": 2.723526167264011,
+  "cluster|power": 1.2816929630721607,
+  "cluster|p95": 1.2244704540723328
+ },
+ "new_table": {
+  "cluster|power": {
+   "sigma_mK": 429.7763739548912,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 1089.4060481822453,
+     "p05": 733.5499787492463,
+     "p95": 1834.242055881188,
+     "min": 713.8644193399593,
+     "max": 2237.5669958943786,
+     "n": 16,
+     "err_rel": 0.030992951577696326,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 1333.9890699970085,
+     "p05": 1023.7494080958271,
+     "p95": 2133.991628154812,
+     "min": 972.3386761138822,
+     "max": 2444.2292251683866,
+     "n": 16,
+     "err_rel": 0.0058004821375493565,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 26302.216920056686,
+     "p05": 22701.449794946035,
+     "p95": 37573.98329642652,
+     "min": 20012.344772818124,
+     "max": 42779.48421290708,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 170093.6886573353,
+     "p05": 110286.49265667074,
+     "p95": 205241.94493676777,
+     "min": 94878.57041887668,
+     "max": 223990.09958787743,
+     "n": 32,
+     "frac_extrapolated": 1.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  },
+  "cluster|p95": {
+   "sigma_mK": 335.1503286035481,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 746.76776526372,
+     "p05": 519.9857589420022,
+     "p95": 1281.3101680088048,
+     "min": 510.77589800660735,
+     "max": 1627.8120605680938,
+     "n": 16,
+     "err_rel": 0.0002975814328001203,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 1015.7810227750929,
+     "p05": 778.370376164253,
+     "p95": 1593.7782108943695,
+     "min": 740.5672368974973,
+     "max": 1843.7636786314222,
+     "n": 16,
+     "err_rel": 0.001047302479052159,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 20511.124338082,
+     "p05": 17703.156384654314,
+     "p95": 29301.12870760856,
+     "min": 15606.125262347401,
+     "max": 33360.50806960123,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 132643.29800706753,
+     "p05": 86004.15586896718,
+     "p95": 160052.78432548,
+     "min": 73988.67406484968,
+     "max": 174673.06262092915,
+     "n": 32,
+     "frac_extrapolated": 0.9375,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  },
+  "single|power": {
+   "sigma_mK": 8.418830104903455,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 11.570130875888289,
+     "p05": 9.231627638570048,
+     "p95": 16.403482886755697,
+     "min": 9.11368611339786,
+     "max": 20.578631640842552,
+     "n": 16,
+     "err_rel": 0.004696850093017568,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 22.775350550623557,
+     "p05": 17.725484912741294,
+     "p95": 33.16881213275475,
+     "min": 17.141212824906717,
+     "max": 39.52888916684649,
+     "n": 16,
+     "err_rel": 0.0013249022006397437,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 515.2304990490605,
+     "p05": 444.6955685346857,
+     "p95": 736.031575738262,
+     "min": 392.01906119853857,
+     "max": 838.0014151305243,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 3331.941803931618,
+     "p05": 2160.386891438676,
+     "p95": 4020.4561477452357,
+     "min": 1858.563228132403,
+     "max": 4387.711163035383,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  },
+  "single|p95": {
+   "sigma_mK": 7.488518817243264,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 10.292368494566508,
+     "p05": 8.211980080064077,
+     "p95": 14.598167817908697,
+     "min": 8.107126849686589,
+     "max": 18.31729035023748,
+     "n": 16,
+     "err_rel": 0.0036840747292088416,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 20.2592546537944,
+     "p05": 15.767141699756422,
+     "p95": 29.507804812584357,
+     "min": 15.24734023717296,
+     "max": 35.16747004793084,
+     "n": 16,
+     "err_rel": 0.0010438483563349754,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 458.29565857366515,
+     "p05": 395.55509392891764,
+     "p95": 654.6974147620472,
+     "min": 348.6995318736106,
+     "max": 745.3992167422863,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 2963.7501393654175,
+     "p05": 1921.6562975467878,
+     "p95": 3576.1811488220815,
+     "min": 1653.1852446813919,
+     "max": 3902.853151755768,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  }
+ },
+ "new_table_L0_5km_delta1p5": {
+  "cluster|power": {
+   "sigma_mK": 190.49223562109734,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 332.8588094703842,
+     "p05": 247.83246021689013,
+     "p95": 572.5310875630008,
+     "min": 247.05542903663172,
+     "max": 779.5129301009043,
+     "n": 16,
+     "err_rel": 0.017186524921074864,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 549.9096274955192,
+     "p05": 422.8922765063019,
+     "p95": 839.5110644477124,
+     "min": 405.0884167065027,
+     "max": 989.6466942676191,
+     "n": 16,
+     "err_rel": 0.002160806633274337,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 11658.08175257799,
+     "p05": 10062.093184613403,
+     "p95": 16654.13110883872,
+     "min": 8870.185814808026,
+     "max": 18961.3949958297,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 75391.59660920661,
+     "p05": 48882.91171441637,
+     "p95": 90970.55888495775,
+     "min": 42053.570384309955,
+     "max": 99280.41049544855,
+     "n": 32,
+     "frac_extrapolated": 0.15625,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  },
+  "cluster|p95": {
+   "sigma_mK": 177.16477437152867,
+   "cell": {
+    "Воздушный кабель, tau_c=120 с": {
+     "median": 300.7431302987714,
+     "p05": 225.99933001205423,
+     "p95": 516.608896627947,
+     "min": 225.61277367604612,
+     "max": 708.5127786216201,
+     "n": 16,
+     "err_rel": 0.002385850675924339,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Воздушный кабель, tau_c=730 с": {
+     "median": 508.44765402438446,
+     "p05": 391.4429125020058,
+     "p95": 774.2191447472668,
+     "min": 375.2764970348693,
+     "max": 914.3460020866758,
+     "n": 16,
+     "err_rel": 0.0005754212939906855,
+     "frac_extrapolated": 0.0,
+     "method": "лог-лог интерполяция по старым прогонам"
+    },
+    "Подземный, консервативный грунт": {
+     "median": 10842.444137243188,
+     "p05": 9358.116161244203,
+     "p95": 15488.953503176233,
+     "min": 8249.598538177655,
+     "max": 17634.793645277347,
+     "n": 32,
+     "frac_extrapolated": 0.0,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    },
+    "Подземный, базовый грунт": {
+     "median": 70116.95337203609,
+     "p05": 45462.902969619965,
+     "p95": 84605.96037815853,
+     "min": 39111.36474597775,
+     "max": 92334.42752976374,
+     "n": 32,
+     "frac_extrapolated": 0.0625,
+     "err_rel": 0.0,
+     "method": "точно (линейный закон)"
+    }
+   }
+  }
+ },
+ "etsi": {
+  "old": {
+   "cluster_power": 80.47662952126753,
+   "cluster_p95": 65.69050204301618,
+   "single_power": 0.7677779312406193,
+   "single_p95": 0.6598961808190931
+  },
+  "new_delta0": {
+   "cluster_power": 103.14632974917389,
+   "cluster_p95": 80.43607886485154,
+   "single_power": 2.020519225176829,
+   "single_p95": 1.7972445161383832
+  },
+  "new_L0_5km_delta1p5": {
+   "cluster_power": 45.71813654906336,
+   "cluster_p95": 42.519545849166875
+  },
+  "old_L0_5km_delta1p5_point_power": 43.1062411995355
+ },
+ "ratio_old": {
+  "power": {
+   "Воздушный кабель, tau_c=120 с": 169.86759666603984,
+   "Воздушный кабель, tau_c=730 с": 117.102057954455,
+   "Подземный, консервативный грунт": 104.81758624037136,
+   "Подземный, базовый грунт": 104.81758624037136
+  },
+  "p95": {
+   "Воздушный кабель, tau_c=120 с": 146.14943835074305,
+   "Воздушный кабель, tau_c=730 с": 109.34799287414546,
+   "Подземный, консервативный грунт": 99.54672257911562,
+   "Подземный, базовый грунт": 99.54672257911564
+  }
+ },
+ "ratio_new": {
+  "power": {
+   "Воздушный кабель, tau_c=120 с": 94.15676104861751,
+   "Воздушный кабель, tau_c=730 с": 58.57161526589481,
+   "Подземный, консервативный грунт": 51.04941762687106,
+   "Подземный, базовый грунт": 51.04941762687106
+  },
+  "p95": {
+   "Воздушный кабель, tau_c=120 с": 72.55548279853656,
+   "Воздушный кабель, tau_c=730 с": 50.139111242419034,
+   "Подземный, консервативный грунт": 44.75522286621247,
+   "Подземный, базовый грунт": 44.75522286621247
+  }
+ },
+ "check_underground_reproduces_R10_max_rel_err": {
+  "single|power|Подземный, консервативный грунт": 1.5185848623033849e-06,
+  "single|p95|Подземный, консервативный грунт": 1.5185848623033849e-06,
+  "cluster|power|Подземный, консервативный грунт": 1.5185848623033849e-06,
+  "cluster|p95|Подземный, консервативный грунт": 1.5185848625254295e-06,
+  "single|power|Подземный, базовый грунт": 1.5185848623033849e-06,
+  "single|p95|Подземный, базовый грунт": 1.5185848625254295e-06,
+  "cluster|power|Подземный, базовый грунт": 1.5185848625254295e-06,
+  "cluster|p95|Подземный, базовый грунт": 1.5185848625254295e-06
+ },
+ "check_loo": {
+  "n_inside": 60,
+  "max_inside": 0.035194022061971975,
+  "median_inside": 1.9269336926863723e-05,
+  "n_outside": 40,
+  "max_outside": 0.05390891330693193,
+  "rows": [
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air120",
+    "stat": "median",
+    "inside": false,
+    "err": -4.823236254836161e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": false,
+    "err": -4.807503284354198e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": false,
+    "err": 4.621721636732801e-06
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air120",
+    "stat": "min",
+    "inside": false,
+    "err": -4.785226659365094e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air120",
+    "stat": "max",
+    "inside": false,
+    "err": -4.759637128870509e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air730",
+    "stat": "median",
+    "inside": false,
+    "err": -4.788570651115265e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": false,
+    "err": -4.797364727693321e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": false,
+    "err": -5.78331715850311e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air730",
+    "stat": "min",
+    "inside": false,
+    "err": -4.787145124751646e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|power",
+    "sigma": 3.1990747135025805,
+    "regime": "air730",
+    "stat": "max",
+    "inside": false,
+    "err": -4.780180695718173e-10
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": -7.283531281432332e-07
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": -7.284742662427846e-07
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": -0.0001302420039588359
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": -7.284463372503325e-07
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": -7.245504443087469e-07
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": -7.286525329774918e-07
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": -4.612074810728117e-06
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": -3.5771137261164654e-05
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": -5.345979571691473e-06
+   },
+   {
+    "group": "single",
+    "src": "point single|p95",
+    "sigma": 2.7495674200795546,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": -7.276779395715138e-07
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": -9.61976054369984e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": -9.762624042508605e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": -3.977725833159695e-06
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": -9.950995583096756e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": -9.897771491296226e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": -9.9367958306118e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": -9.864709049622888e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": -1.3276157950770084e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": -9.954992385985406e-11
+   },
+   {
+    "group": "single",
+    "src": "cluster_point одноярусная R=5 км (статья)",
+    "sigma": 3.132234756557063,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": -9.940492873283802e-11
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air120",
+    "stat": "median",
+    "inside": false,
+    "err": 1.9299327511657083e-06
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": false,
+    "err": 1.930253761273093e-06
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": false,
+    "err": 0.0003454337873853852
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air120",
+    "stat": "min",
+    "inside": false,
+    "err": 1.930179793996345e-06
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air120",
+    "stat": "max",
+    "inside": false,
+    "err": 1.9198567497991093e-06
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air730",
+    "stat": "median",
+    "inside": false,
+    "err": 1.9307261525103314e-06
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": false,
+    "err": 1.2228208384756911e-05
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": false,
+    "err": 9.485646965212702e-05
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air730",
+    "stat": "min",
+    "inside": false,
+    "err": 1.4174284355128464e-05
+   },
+   {
+    "group": "single",
+    "src": "10-27 порог 0,5 дБ",
+    "sigma": 2.21717,
+    "regime": "air730",
+    "stat": "max",
+    "inside": false,
+    "err": 1.928143751550593e-06
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air120",
+    "stat": "median",
+    "inside": false,
+    "err": -2.6894487747397555e-05
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": false,
+    "err": -1.566184135604054e-06
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": false,
+    "err": -4.2667764532988706e-05
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air120",
+    "stat": "min",
+    "inside": false,
+    "err": -3.8949810043931166e-10
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air120",
+    "stat": "max",
+    "inside": false,
+    "err": -3.7017156007124186e-10
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air730",
+    "stat": "median",
+    "inside": false,
+    "err": -6.73361016945151e-08
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": false,
+    "err": 0.0002933129964823866
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": false,
+    "err": -0.0003096873485290974
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air730",
+    "stat": "min",
+    "inside": false,
+    "err": -3.1680791323651647e-10
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|power",
+    "sigma": 335.31928967194807,
+    "regime": "air730",
+    "stat": "max",
+    "inside": false,
+    "err": -0.0010569581639313652
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": 0.0025673409301625316
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": 0.0075856019293065735
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.0016062775034566545
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": 0.0063794978153772774
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": -0.0025146447434405417
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": 0.001012991325671564
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": 0.002799467381695786
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.003143257595458193
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": 0.002407909680995024
+   },
+   {
+    "group": "cluster",
+    "src": "point cluster|p95",
+    "sigma": 273.7104251792341,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": 0.0015757988729407924
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": 1.489984926705823e-05
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": 8.675158014170847e-07
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": 2.3638824586669216e-05
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": 5.907807576477353e-11
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": 5.614597675673849e-11
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": 3.7177055434156614e-08
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": -0.00016246034089495431
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.00017160988942577227
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": 4.8051340684196475e-11
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м",
+    "sigma": 317.33040611626603,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": 0.0005860426427073406
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air120",
+    "stat": "median",
+    "inside": false,
+    "err": -0.05390891330693193
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": false,
+    "err": -0.02490820928598947
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": false,
+    "err": -0.010531831669211678
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air120",
+    "stat": "min",
+    "inside": false,
+    "err": -0.015452510918865348
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air120",
+    "stat": "max",
+    "inside": false,
+    "err": -0.0004969106029486525
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air730",
+    "stat": "median",
+    "inside": false,
+    "err": -0.0068909063079459765
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": false,
+    "err": -0.002014169029804891
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": false,
+    "err": -0.005697883344026655
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air730",
+    "stat": "min",
+    "inside": false,
+    "err": -0.0020924801625106237
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=200 м",
+    "sigma": 133.83151242248167,
+    "regime": "air730",
+    "stat": "max",
+    "inside": false,
+    "err": -0.004309117728103273
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": 0.002986847200359355
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": 1.2507506932379897e-06
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": 3.4226926361791143e-05
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": -1.699146379152694e-10
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": -1.6148338222166103e-10
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": 5.3313815806532716e-08
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": 1.0648819639191842e-05
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.00019351041291471027
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": 0.00019491614608124763
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, равные амплитуды",
+    "sigma": 296.3229543645204,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": -1.4067413900420433e-10
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air120",
+    "stat": "median",
+    "inside": true,
+    "err": 0.035194022061971975
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air120",
+    "stat": "p05",
+    "inside": true,
+    "err": 0.01586825859231511
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air120",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.0066303219255672285
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air120",
+    "stat": "min",
+    "inside": true,
+    "err": 0.009767571613879422
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air120",
+    "stat": "max",
+    "inside": true,
+    "err": 0.0003102784903712408
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air730",
+    "stat": "median",
+    "inside": true,
+    "err": 0.004325261677532888
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air730",
+    "stat": "p05",
+    "inside": true,
+    "err": 0.001259229363506087
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air730",
+    "stat": "p95",
+    "inside": true,
+    "err": 0.0035729451046817573
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air730",
+    "stat": "min",
+    "inside": true,
+    "err": 0.0013082717012125045
+   },
+   {
+    "group": "cluster",
+    "src": "cluster_point кластер Rk=100 м, L0=5 км, delta=1,5%",
+    "sigma": 175.12308827685868,
+    "regime": "air730",
+    "stat": "max",
+    "inside": true,
+    "err": 0.00269903834107299
+   }
+  ]
+ },
+ "check_direct_p95_from_power": {
+  "single|air120": {
+   "median": {
+    "true": 3.7815083330918964,
+    "pred_local": 3.781508321017285,
+    "err_local": -3.193067588114218e-09,
+    "one_over_p_local": 0.9993535612433612,
+    "pred_pair_TS": 3.781767112323886,
+    "err_pair_TS": 6.843280754531555e-05,
+    "one_over_p_TS": 0.9989016093561479,
+    "pred_wide": 3.7221794495765677,
+    "err_wide": -0.015689211364720013,
+    "one_over_p_wide": 1.1037901841606959
+   },
+   "p05": {
+    "true": 3.01671238886017,
+    "pred_local": 3.016712379256792,
+    "err_local": -3.1833919944546096e-09,
+    "one_over_p_local": 0.9994999891904316,
+    "pred_pair_TS": 3.0173484468684157,
+    "err_pair_TS": 0.0002108447628599297,
+    "one_over_p_TS": 0.9981076468273401,
+    "pred_wide": 2.9826301594373663,
+    "err_wide": -0.011297805368738256,
+    "one_over_p_wide": 1.0745380018433888
+   },
+   "p95": {
+    "true": 5.382952320915808,
+    "pred_local": 5.383105850592739,
+    "err_local": 2.8521463274699954e-05,
+    "one_over_p_local": 0.9957113659744407,
+    "pred_pair_TS": 5.373431043380853,
+    "err_pair_TS": -0.0017687835535826757,
+    "one_over_p_TS": 1.0075915290703807,
+    "pred_wide": 5.263550256685116,
+    "err_wide": -0.022181519937813254,
+    "one_over_p_wide": 1.1440408096500787
+   },
+   "min": {
+    "true": 2.9783872440684664,
+    "pred_local": 2.9783872346280806,
+    "err_local": -3.169630113930566e-09,
+    "one_over_p_local": 0.9994352380561705,
+    "pred_pair_TS": 2.979191449154371,
+    "err_pair_TS": 0.00027001360803780017,
+    "one_over_p_TS": 0.9976522248235054,
+    "pred_wide": 2.9451973903319995,
+    "err_wide": -0.011143565633570773,
+    "one_over_p_wide": 1.073443056029394
+   },
+   "max": {
+    "true": 6.765521699400848,
+    "pred_local": 6.765521678071322,
+    "err_local": -3.152680116969009e-09,
+    "one_over_p_local": 0.9940900340432601,
+    "pred_pair_TS": 6.736275576721868,
+    "err_pair_TS": -0.004322818546509177,
+    "one_over_p_TS": 1.0227008019852488,
+    "pred_wide": 6.611284455860463,
+    "err_wide": -0.022797538814197327,
+    "one_over_p_wide": 1.1463930299185092
+   }
+  },
+  "single|air730": {
+   "median": {
+    "true": 7.440695349040443,
+    "pred_local": 7.440695325440377,
+    "err_local": -3.171755413866606e-09,
+    "one_over_p_local": 0.9997205198572011,
+    "pred_pair_TS": 7.437672853793321,
+    "err_pair_TS": -0.0004062113962925995,
+    "one_over_p_TS": 1.0024037589783017,
+    "pred_wide": 7.41296858071777,
+    "err_wide": -0.003726367902732175,
+    "one_over_p_wide": 1.0243762707010162
+   },
+   "p05": {
+    "true": 5.790454818870897,
+    "pred_local": 5.7904548004734755,
+    "err_local": -3.1771979491779234e-09,
+    "one_over_p_local": 0.9997902760346034,
+    "pred_pair_TS": 5.78918179880264,
+    "err_pair_TS": -0.00021984802715457885,
+    "one_over_p_TS": 1.001242342455312,
+    "pred_wide": 5.771842826255067,
+    "err_wide": -0.0032142540090587257,
+    "one_over_p_wide": 1.0210521289853676
+   },
+   "p95": {
+    "true": 10.84782597262561,
+    "pred_local": 10.847825931562008,
+    "err_local": -3.785422308943964e-09,
+    "one_over_p_local": 0.9987650678612793,
+    "pred_pair_TS": 10.835313810200434,
+    "err_pair_TS": -0.0011534258068621739,
+    "one_over_p_TS": 1.006386933084257,
+    "pred_wide": 10.779973572419156,
+    "err_wide": -0.006254930746278586,
+    "one_over_p_wide": 1.0402038019175688
+   },
+   "min": {
+    "true": 5.599304773585494,
+    "pred_local": 5.599304755830661,
+    "err_local": -3.1708995429369224e-09,
+    "one_over_p_local": 0.9998355291683606,
+    "pred_pair_TS": 5.598377216287131,
+    "err_pair_TS": -0.00016565579761607108,
+    "one_over_p_TS": 1.0009296284760454,
+    "pred_wide": 5.584294168173414,
+    "err_wide": -0.002680798066733714,
+    "one_over_p_wide": 1.0175638992623512
+   },
+   "max": {
+    "true": 12.933440165833028,
+    "pred_local": 12.933440124882038,
+    "err_local": -3.166287565470327e-09,
+    "one_over_p_local": 0.9983809887576492,
+    "pred_pair_TS": 12.913889048228324,
+    "err_pair_TS": -0.0015116718640995064,
+    "one_over_p_TS": 1.008371955764196,
+    "pred_wide": 12.864396805329056,
+    "err_wide": -0.005338360066517112,
+    "one_over_p_wide": 1.0337311862715444
+   }
+  },
+  "single|und_cons": {
+   "median": {
+    "pred": 168.27264893667777,
+    "true": 168.27264893667777,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "p05": {
+    "pred": 145.23616405830847,
+    "true": 145.2361640583085,
+    "err": -2.220446049250313e-16,
+    "one_over_p": 1.0
+   },
+   "p95": {
+    "pred": 240.38558117018783,
+    "true": 240.38558117018786,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   },
+   "min": {
+    "pred": 128.0321836213084,
+    "true": 128.0321836213084,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "max": {
+    "pred": 273.68860771433214,
+    "true": 273.6886077143321,
+    "err": 2.220446049250313e-16,
+    "one_over_p": 1.0
+   }
+  },
+  "single|und_base": {
+   "median": {
+    "pred": 1088.2016388494856,
+    "true": 1088.2016388494856,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "p05": {
+    "pred": 705.5755154662244,
+    "true": 705.5755154662245,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   },
+   "p95": {
+    "pred": 1313.0682425894631,
+    "true": 1313.0682425894631,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "min": {
+    "pred": 607.0008630920793,
+    "true": 607.0008630920793,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "max": {
+    "pred": 1433.012567260097,
+    "true": 1433.012567260097,
+    "err": 0.0,
+    "one_over_p": 1.0
+   }
+  },
+  "cluster|air120": {
+   "median": {
+    "true": 552.6653190000352,
+    "pred_local": 549.0786539961508,
+    "err_local": -0.006489759499246128,
+    "one_over_p_local": 1.5185169791507225,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 597.310102157122,
+    "err_wide": 0.08078086614492985,
+    "one_over_p_wide": 1.1037901841606959
+   },
+   "p05": {
+    "true": 392.9205256513335,
+    "pred_local": 392.9178130995375,
+    "err_local": -6.90356349153376e-06,
+    "one_over_p_local": 1.383650587674639,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 418.3649653937083,
+    "err_wide": 0.06475721699749903,
+    "one_over_p_wide": 1.0745380018433888
+   },
+   "p95": {
+    "true": 956.8942357272776,
+    "pred_local": 956.7140467399721,
+    "err_local": -0.00018830606411646134,
+    "one_over_p_local": 1.4425760028620924,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 1016.490120513394,
+    "err_wide": 0.06228053483969531,
+    "one_over_p_wide": 1.1440408096500787
+   },
+   "min": {
+    "true": 388.9027522639501,
+    "pred_local": 388.90275081547213,
+    "err_local": -3.7245249107087375e-09,
+    "one_over_p_local": 1.3461245632625483,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 411.03857333144305,
+    "err_wide": 0.05691865367018356,
+    "one_over_p_wide": 1.073443056029394
+   },
+   "max": {
+    "true": 1256.2873421724757,
+    "pred_local": 1256.2873377255644,
+    "err_local": -3.5397247355462014e-09,
+    "one_over_p_local": 1.2793341774696612,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 1290.6545922452012,
+    "err_wide": 0.027356201817089643,
+    "one_over_p_wide": 1.1463930299185092
+   }
+  },
+  "cluster|air730": {
+   "median": {
+    "true": 813.6251020055616,
+    "pred_local": 813.6248594134295,
+    "err_local": -2.9816205471266954e-07,
+    "one_over_p_local": 1.0958241826921382,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 825.5123440254329,
+    "err_wide": 0.014610220346655378,
+    "one_over_p_wide": 1.0243762707010162
+   },
+   "p05": {
+    "true": 622.2219137222945,
+    "pred_local": 622.6971585648945,
+    "err_local": 0.0007637867328667003,
+    "one_over_p_local": 1.1018905807634254,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 633.0006905463458,
+    "err_wide": 0.017323042770335473,
+    "one_over_p_wide": 1.0210521289853676
+   },
+   "p95": {
+    "true": 1258.1824491408506,
+    "pred_local": 1256.6127373592492,
+    "err_local": -0.0012476026689716146,
+    "one_over_p_local": 1.1737170060847377,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 1291.138830802141,
+    "err_wide": 0.026193642808953976,
+    "one_over_p_wide": 1.0402038019175688
+   },
+   "min": {
+    "true": 593.5428194786357,
+    "pred_local": 593.2931255582802,
+    "err_local": -0.0004206839206223334,
+    "one_over_p_local": 1.0949065196195196,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 602.6822464075237,
+    "err_wide": 0.015398091980821205,
+    "one_over_p_wide": 1.0175638992623512
+   },
+   "max": {
+    "true": 1469.721263351807,
+    "pred_local": 1465.5589831773214,
+    "err_local": -0.0028320201103937404,
+    "one_over_p_local": 1.1336426247208957,
+    "pred_pair_TS": null,
+    "err_pair_TS": null,
+    "one_over_p_TS": null,
+    "pred_wide": 1495.5888317755007,
+    "err_wide": 0.017600322638525956,
+    "one_over_p_wide": 1.0337311862715444
+   }
+  },
+  "cluster|und_cons": {
+   "median": {
+    "pred": 16750.99070135238,
+    "true": 16750.990701352377,
+    "err": 2.220446049250313e-16,
+    "one_over_p": 1.0
+   },
+   "p05": {
+    "pred": 14457.784131967359,
+    "true": 14457.78413196736,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   },
+   "p95": {
+    "pred": 23929.59676076817,
+    "true": 23929.59676076817,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "min": {
+    "pred": 12745.18426414878,
+    "true": 12745.18426414878,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "max": {
+    "pred": 27244.80390520302,
+    "true": 27244.803905203025,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   }
+  },
+  "cluster|und_base": {
+   "median": {
+    "pred": 108326.9066526887,
+    "true": 108326.90665268872,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   },
+   "p05": {
+    "pred": 70237.73009673275,
+    "true": 70237.73009673275,
+    "err": 0.0,
+    "one_over_p": 1.0
+   },
+   "p95": {
+    "pred": 130711.6400725002,
+    "true": 130711.64007250019,
+    "err": 2.220446049250313e-16,
+    "one_over_p": 1.0
+   },
+   "min": {
+    "pred": 60424.94652351095,
+    "true": 60424.94652351096,
+    "err": -1.1102230246251565e-16,
+    "one_over_p": 1.0
+   },
+   "max": {
+    "pred": 142651.70448542715,
+    "true": 142651.70448542715,
+    "err": 0.0,
+    "one_over_p": 1.0
+   }
+  }
+ },
+ "thermostab_coef": {
+  "old single|power ETSI": 10.54054054054054,
+  "old single|power|und_cons median": 10.540540540540539,
+  "old single|power|und_base median": 10.540540540540539,
+  "old single|p95 ETSI": 10.540540540540542,
+  "old single|p95|und_cons median": 10.540540540540542,
+  "old single|p95|und_base median": 10.540540540540542,
+  "old cluster|power ETSI": 10.54054054054054,
+  "old cluster|power|und_cons median": 10.540540540540539,
+  "old cluster|power|und_base median": 10.54054054054054,
+  "old cluster|p95 ETSI": 10.540540540540542,
+  "old cluster|p95|und_cons median": 10.540540540540544,
+  "old cluster|p95|und_base median": 10.54054054054054,
+  "new (линейные режимы и ETSI) = alpha_SMF/alpha_TS": 10.54054054054054
+ },
+ "thermostab_coef_new_underground": {
+  "cluster|power|Подземный, консервативный грунт": 10.54054054054054,
+  "cluster|power|Подземный, базовый грунт": 10.540540540540542,
+  "cluster|p95|Подземный, консервативный грунт": 10.540540540540542,
+  "cluster|p95|Подземный, базовый грунт": 10.54054054054054
+ },
+ "underground_base_extrapolation": {
+  "power": {
+   "units_below_86400": [],
+   "n_extrap": 32,
+   "nearest_to_86400": 94878.57041887668
+  },
+  "p95": {
+   "units_below_86400": [
+    73988.67406484968,
+    82663.58074230279
+   ],
+   "n_extrap": 30,
+   "nearest_to_86400": 88737.35369987441
+  }
+ }
+}
