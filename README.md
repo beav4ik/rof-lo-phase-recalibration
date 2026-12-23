@@ -84,8 +84,8 @@ The following files are kept for reference and are not the source of the numbers
 - `gamma_margins.py`, `trunk.py`, `regimes_point.py`, `cluster_grid_point.py` belong to the point-model
   version of the calculation. `reproduce.py` recomputes them (`--quick` takes about 2 min, the full run about
   15 min on 8 cores) and compares 87 numbers with `article_numbers.json`, which also corresponds to that version.
-- `supplementary/supplementary_materials_ru.md` was written for the earlier text. The current manuscript
-  is self-contained and does not refer to it.
+- Labels (S4)-(S10) in the comments of some scripts are formula numbers of the earlier text. The expressions
+  themselves are implemented in these scripts.
 
 ## Layout
 
@@ -95,7 +95,6 @@ scripts/        calculation scripts
 results/        reference results (json, csv)
 figures/        manuscript figures
 data/derived/   derived temperature tables (D_T_tau, sigma_units, spatial_difference)
-supplementary/  supplementary materials of the earlier revision (Russian)
 ```
 
 ## Data
@@ -142,7 +141,7 @@ Code: MIT (`LICENSE`). Data: terms of the providers listed above.
 
 Интервалы для подземного кабеля в статье (6,1 и 38,1 ч) получены прямым расчетом по рядам температуры
 (`regimes_direct.py`). Значения 5,7 и 36,8 ч в `regimes_integral.json` относятся к прежней редакции, как и
-точечные расчеты `reproduce.py` и дополнительные материалы в `supplementary/`.
+точечные расчеты `reproduce.py`.
 
 Данные: сырые ряды Meteostat (Москва, ВДНХ), NOAA SURFRAD (Бондвилл, Пенн-Стейт), Метеорологического института
 Финляндии и NOAA ASOS (станция KCMI) не включены и загружаются программой `fetch_data.py`. В `data/derived/`
