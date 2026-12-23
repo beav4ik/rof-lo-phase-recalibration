@@ -511,7 +511,8 @@ def spatial_stats(info: dict):
     # приращения нельзя брать через разрыв между месяцами: помечаем разрывы NaN-ом
     allrows += rows_h
     info["helsinki_L"] = fit_Lcorr(rows_h)
-    # --- необязательные ряды (в числа статьи не входят): Москва ISD, пара SURFRAD – ASOS; пропускаются, если не скачаны
+    # --- пара SURFRAD – ASOS (оценка радиуса корреляции в п. 3.2 статьи) и Москва ISD (в статью не входит, fetch_data.py
+    #     этот набор не загружает); отсутствующие ряды пропускаются
     if (DATA / "raw_isd" / "data").exists():
         wide_m, st_m, info_m = moscow_pairs()
         info["moscow_isd"] = info_m

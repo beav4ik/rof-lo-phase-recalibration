@@ -1,74 +1,91 @@
 # rof-lo-phase-recalibration
 
-Code and data for the manuscript submitted to Zhurnal Radioelektroniki (2026):
-"Phase Recalibration Interval in Radio-Photonic Distributed Antenna Systems for 6G"
-(Russian title: «Интервал перекалибровки фазы в радиофотонных распределённых антенных системах 6G»).
+Code and data for the manuscript prepared for Zhurnal Radioelektroniki (Journal of Radio Electronics), 2026:
+"Estimation of the Admissible Phase Recalibration Interval of Radio-Photonic Distributed Antenna Systems
+Taking into Account the Temperature Drift of Delays"
+(Russian title: «Оценка допустимого интервала фазовой перекалибровки радиофотонных распределенных антенных
+систем с учетом температурного дрейфа задержек»).
 
 The code computes the admissible interval between phase recalibrations of a distributed antenna
 system (126.5-145.5 GHz) whose local oscillator is distributed over optical fibre, under thermal
 delay drift of the fibre. The model covers a point and an integral (path-averaged) description of
 the temperature field, Monte Carlo over node layouts, quadrature, Sobol indices, and interval
-estimates for measured temperature regimes (air cable, buried cable).
+estimates for measured temperature series (aerial cable, buried cable).
 
 ## Reproduction
 
 Python 3.12; `pip install -r requirements.txt`. Network access is needed only for `fetch_data.py`.
-
-```
-python reproduce.py --quick        # about 2 min, reduced samples, point-model results
-python reproduce.py                # full run of the point-model scripts, about 15 min on 8 cores
-```
-
-Scripts of the integral model are run separately from the repository root. Intermediate arrays are
-written to `cache/`, results to `results_check/` (override with `ZHRE_OUT`, `ZHRE_CACHE`); the
-reference results used in the manuscript are in `results/`. Random seeds are fixed.
+Results are written to `results_check/`, intermediate arrays to `cache/` (override with `ZHRE_OUT`,
+`ZHRE_CACHE`). The reference results used in the manuscript are in `results/`. Random seeds are fixed.
 
 ```
 python scripts/check_integral_core.py          # seconds, self-check of the integral core
 python scripts/build_k_cache.py cluster        # covariance cache for the cluster ensemble
 python scripts/build_k_cache.py onetier        # same for the single-tier scheme (about 6 min)
 python scripts/conf_percentiles.py             # Table 2
-python scripts/regimes_integral.py             # Table 4, prints the comparison with reference values
 python scripts/fig_beta_integral.py            # Fig. 2 (--quick for a reduced run)
-python scripts/fig_modes_integral.py           # Fig. 3
+python scripts/trunk_independent_drift.py      # Table 3
+python scripts/percentile_sensitivity.py       # Sect. 4.2, sensitivity of the 95th-percentile interval
+python scripts/additional_checks.py thresholds # one part per run, see the list below
+python scripts/mean_increment.py               # Sect. 4.4, non-zero mean temperature increment
+python fetch_data.py                           # raw temperature series, about 190 MB
+python scripts/regimes_integral.py             # Table 4, aerial cable and test rate
+python scripts/regimes_direct.py               # Table 4, buried cable; needs the raw series
+python scripts/fig_modes_direct.py             # Fig. 3
 ```
+
+Parts of `additional_checks.py`: `thresholds`, `layout`, `limit`, `small_ell`, `large_ell`, `ensemble`,
+`calibration`, `covariance`. The number of processes is set by the variable `PROCS` (default 2).
 
 Order constraints: `conf_percentiles.py`, `outage_probability.py`, `architectures.py`,
 `delta_sensitivity.py`, `percentile_origin.py` need the cache from `build_k_cache.py`;
 `corr_length_lag.py` needs `corr_length_sensitivity.json`; `table4_scaling.py` needs
-`conf_percentiles.json` and `architectures.json`; `regimes_integral.py` needs `table4_scaling.json`.
+`conf_percentiles.json` and `architectures.json`; `regimes_integral.py` needs `table4_scaling.json`;
+`fig_modes_direct.py` needs `regimes_direct.json` and `regimes_integral.json`.
 If a prerequisite is missing in `results_check/`, the reference file from `results/` is used.
 Scripts that save results block by block skip finished blocks on a rerun.
 
 ## Scripts and manuscript items
 
-The assignment of the supplementary sections is made by content and should be checked against the final text.
-
-| Script | Result file(s) | Manuscript item |
+| Manuscript item | Script | Result file(s) |
 |---|---|---|
-| `conf_percentiles.py` (+ `build_k_cache.py`) | `conf_percentiles.json` | Table 2 |
-| `trunk_independent_drift.py` | `trunk_independent_drift.json`, `beta_point_table.csv`, `beta_integral_table.csv` | Table 3, check of formula (13), Sect. S8 |
-| `fig_beta_integral.py` | `fig_beta_integral.json`, `figures/fig_beta_integral.*` | Fig. 2 |
-| `regimes_integral.py` (+ `table4_scaling.py`) | `regimes_integral.json`, `table4_scaling.json` | Table 4 |
-| `fig_modes_integral.py` | `figures/fig_modes_integral.*` | Fig. 3 |
-| `make_figures.py` | `figures/fig_scheme.png` | Fig. 1 |
-| `fetch_data.py`, `src/temperature_stats.py`, `src/sigma_units.py` | `data/derived/*.csv` | Table S1, temperature laws |
-| `outage_probability.py` | `outage_cluster.json`, `outage_onetier.json` | Sect. S2, Table S2 |
-| `architectures.py` | `architectures.json` | Sect. S3, Tables S3-S4 |
-| `delta_sensitivity.py` | `delta_sensitivity.json`, `.csv` | Sect. S4, Tables S5-S6 |
-| `corr_length_sensitivity.py`, `corr_length_lag.py` | `corr_length_sensitivity.json`, `corr_length_lag.json` | Sect. S5, Tables S7-S8 |
-| `elasticities.py`, `sobol.py` | `elasticities.json`, `sobol_power_m*_n500.json` | Sect. S6, Tables S9-S10 |
-| `deterministic_heating.py` | `deterministic_heating.json` | Sect. S7 (S9) |
-| `check_kij.py`, `integral_onetier.py`, `integral_cluster.py`, `criteria_check.py`, `beta_asymptotics.py` | `kij_check.json`, `integral_onetier.json`, `integral_cluster.json`, `criteria_check.json`, `beta_asymptotics.json` | Sect. S8-S9 (checks of quadrature and field model) |
-| `percentile_origin.py` | `percentile_origin.json` | Sect. S9 |
-| `noise_loss.py`, `phase_noise.py`, `dispersion_misc.py` | `noise_loss.json`, `phase_noise.json`, `dispersion_misc.json` | Sect. S11 |
-| `gamma_margins.py`, `trunk.py`, `regimes_point.py`, `cluster_grid_point.py` | `gamma_margins.json`, `trunk.json`, `regimes_point.json`, `cluster_grid_point.json` | point-model results (earlier revision of the calculation) |
+| Sect. 3.2, correlation radius from station pairs | `src/temperature_stats.py --only spatial`, `corr_length_lag.py` | `data/derived/spatial_difference.csv`, `corr_length_lag.json` |
+| Sect. 3.4, checks of the calculation | `check_integral_core.py`, `integral_onetier.py`, `trunk_independent_drift.py`, `additional_checks.py covariance`, `additional_checks.py ensemble` | `integral_onetier.json`, `trunk_independent_drift.json`, `additional_checks_covariance.json`, `additional_checks_ensemble.json` |
+| Table 2 | `conf_percentiles.py`, `delta_sensitivity.py` (separate trunk fibres) | `conf_percentiles.json`, `delta_sensitivity.json` |
+| Fig. 2 | `fig_beta_integral.py` | `fig_beta_integral.json`, `figures/fig_beta_integral.*` |
+| Sect. 4.1, loss thresholds | `additional_checks.py thresholds` | `additional_checks_thresholds.json` |
+| Sect. 4.1, instantaneous loss | `outage_probability.py` | `outage_cluster.json` |
+| Sect. 4.1, uniform heating | `deterministic_heating.py` | `deterministic_heating.json` |
+| Sect. 4.2, cluster radius, routing factor, number of nodes, correlation radius | `percentile_sensitivity.py`, `additional_checks.py small_ell`, `large_ell`, `limit`, `layout` | `percentile_sensitivity.json`, `additional_checks_small_ell.json`, `additional_checks_large_ell.json`, `additional_checks_limit.json`, `additional_checks_layout.json` |
+| Table 3 | `trunk_independent_drift.py` | `beta_integral_table.csv`, `beta_point_table.csv` |
+| Sect. 4.3, trunk | `delta_sensitivity.py`, `architectures.py` | `delta_sensitivity.json`, `architectures.json` |
+| Sect. 4.3, calibration error | `delta_sensitivity.py`, `additional_checks.py calibration` | `delta_sensitivity.json`, `additional_checks_calibration.json` |
+| Table 4, test rate and aerial cable | `regimes_integral.py` (+ `table4_scaling.py`) | `regimes_integral.json` |
+| Table 4, buried cable; Sect. 4.4 | `regimes_direct.py` | `regimes_direct.json` |
+| Sect. 4.4, non-zero mean increment | `mean_increment.py` | `mean_increment.json` |
+| Fig. 3 | `fig_modes_direct.py` | `figures/fig_modes_direct.png` |
+| Sect. 4.5, phase noise | `noise_loss.py`, `phase_noise.py` | `noise_loss.json`, `phase_noise.json` |
+| Sect. 4.5, vibration, polarisation mode dispersion, laser wavelength | `dispersion_misc.py` | `dispersion_misc.json` |
 
-Supplementary materials: `supplementary/supplementary_materials_ru.md`.
+In `dispersion_misc.json` the loss is computed without the 1/N term, and the rms difference of branch lengths is taken
+over all pairs including i = j (44 m). The manuscript applies formula (10) for N = 8 and the rms over pairs of
+different nodes, kR/3 = 47 m, so its values differ slightly from the file.
 
-`reproduce.py` recomputes the point-model scripts and compares 87 numbers with `article_numbers.json`.
-The registry corresponds to the point-model version of the text; the numbers of the current version
-come from the integral-model scripts above and are stored in `results/`.
+Fig. 1 is a drawing of the two schemes and contains no calculated data. `make_figures.py` draws its earlier version.
+
+### Materials of the earlier revision
+
+The following files are kept for reference and are not the source of the numbers of the current text:
+
+- `regimes_integral.json` gives buried-cable intervals obtained with a linear extension of the temperature
+  law beyond 24 h (medians 5.7 and 36.8 h for the cluster). The manuscript uses the direct calculation
+  from `regimes_direct.json` (6.1 and 38.1 h).
+- `fig_modes_integral.py` and `figures/fig_modes_integral.*` show the same earlier buried-cable intervals.
+- `gamma_margins.py`, `trunk.py`, `regimes_point.py`, `cluster_grid_point.py` belong to the point-model
+  version of the calculation. `reproduce.py` recomputes them (`--quick` takes about 2 min, the full run about
+  15 min on 8 cores) and compares 87 numbers with `article_numbers.json`, which also corresponds to that version.
+- `supplementary/supplementary_materials_ru.md` was written for the earlier text. The current manuscript
+  is self-contained and does not refer to it.
 
 ## Layout
 
@@ -78,24 +95,28 @@ scripts/        calculation scripts
 results/        reference results (json, csv)
 figures/        manuscript figures
 data/derived/   derived temperature tables (D_T_tau, sigma_units, spatial_difference)
-supplementary/  supplementary materials (Russian)
+supplementary/  supplementary materials of the earlier revision (Russian)
 ```
 
 ## Data
 
-Raw temperature series are not included (about 180 MB); `fetch_data.py` downloads them into
+Raw temperature series are not included (about 190 MB); `fetch_data.py` downloads them into
 `data/raw/`. Derived tables in `data/derived/` are aggregates over station-months and seasons.
 
-| Source | Terms |
-|---|---|
-| Meteostat bulk hourly data, Moscow (WMO 27612) | CC BY 4.0, attribution to Meteostat and primary providers |
-| NOAA GML SURFRAD, Bondville IL and Penn State PA | US government data, attribution requested: "Data provided by NOAA Global Monitoring Laboratory" |
-| Finnish Meteorological Institute open data, Helsinki stations | CC BY 4.0 |
+| Source | Set in `fetch_data.py` | Terms |
+|---|---|---|
+| Meteostat bulk hourly data, Moscow (WMO 27612) | `meteostat` | CC BY 4.0, attribution to Meteostat and primary providers |
+| NOAA GML SURFRAD, Bondville IL and Penn State PA | `surfrad` | US government data, attribution requested: "Data provided by NOAA Global Monitoring Laboratory" |
+| Finnish Meteorological Institute open data, eight stations in the Helsinki area | `fmi` | CC BY 4.0 |
+| NOAA NCEI ASOS one-minute data (DSI 6406), station KCMI, Champaign IL | `asos` | US government data |
+
+`spatial_difference.csv` also contains pairs of Moscow stations from the NOAA ISD archive. They are not used in
+the manuscript and are not downloaded by `fetch_data.py`.
 
 To rebuild the derived tables from raw series:
 
 ```
-python fetch_data.py --sets meteostat surfrad fmi
+python fetch_data.py --sets meteostat surfrad fmi asos
 python src/temperature_stats.py --only all
 python src/sigma_units.py
 ```
@@ -108,32 +129,21 @@ Code: MIT (`LICENSE`). Data: terms of the providers listed above.
 
 ## Кратко по-русски
 
-Репозиторий содержит код и производные данные к статье «Интервал перекалибровки фазы в радиофотонных
-распределённых антенных системах 6G» (рукопись направлена в «Журнал радиоэлектроники», 2026).
-Рассчитывается допустимый интервал между перекалибровками фазы узлов распределённой антенной системы
-126,5–145,5 ГГц при раздаче гетеродина по оптоволокну и температурном дрейфе задержки: точечная и
-интегральная модели поля, Монте-Карло по раскладкам узлов, квадратура, индексы Соболя, оценки по
-реальным температурным режимам (воздушный и подземный кабель).
+Репозиторий содержит код и производные данные к статье «Оценка допустимого интервала фазовой перекалибровки
+радиофотонных распределенных антенных систем с учетом температурного дрейфа задержек» (рукопись готовится для
+«Журнала радиоэлектроники», 2026). Рассчитывается допустимый интервал между перекалибровками фазы узлов
+распределенной антенной системы 126,5–145,5 ГГц при раздаче гетеродина по оптоволокну и температурном дрейфе
+задержки: точечная и интегральная модели поля, Монте-Карло по раскладкам узлов, квадратура, индексы Соболя,
+оценки по рядам температуры для воздушного и подземного кабелей.
 
-Воспроизведение:
+Порядок запуска приведен в разделе Reproduction, соответствие скриптов таблицам, рисункам и пунктам статьи –
+в таблице выше. Промежуточные массивы пишутся в `cache/`, результаты пересчета – в `results_check/`, эталонные
+результаты лежат в `results/`. Зерна генераторов фиксированы, готовые блоки при повторном запуске пропускаются.
 
-```
-pip install -r requirements.txt
-python reproduce.py --quick                    # около 2 минут, точечная модель
-python scripts/check_integral_core.py          # самопроверка ядра интегральной модели
-python scripts/build_k_cache.py cluster        # кэш ковариаций (кластер)
-python scripts/conf_percentiles.py             # табл. 2
-python scripts/regimes_integral.py             # табл. 4 и сверка с контрольными значениями
-python scripts/fig_beta_integral.py            # рис. 2
-python scripts/fig_modes_integral.py           # рис. 3
-```
+Интервалы для подземного кабеля в статье (6,1 и 38,1 ч) получены прямым расчетом по рядам температуры
+(`regimes_direct.py`). Значения 5,7 и 36,8 ч в `regimes_integral.json` относятся к прежней редакции, как и
+точечные расчеты `reproduce.py` и дополнительные материалы в `supplementary/`.
 
-Соответствие скриптов таблицам и рисункам статьи и доп. материалов (разделы S1–S11, табл. S1–S10) дано
-в таблице выше. Промежуточные массивы пишутся в `cache/`, результаты пересчёта – в `results_check/`;
-эталонные результаты лежат в `results/`. Зёрна генераторов фиксированы, готовые блоки при повторном
-запуске пропускаются. Соответствие разделов S скриптам установлено по содержанию и требует сверки с
-окончательным текстом.
-
-Данные: сырые ряды Meteostat (Москва, ВДНХ), NOAA SURFRAD (Бондвилл, Пенн-Стейт) и Метеорологического
-института Финляндии не включены, загружаются `fetch_data.py`; в `data/derived/` лежат производные
-таблицы. Лицензия кода – MIT, данных – условия поставщиков.
+Данные: сырые ряды Meteostat (Москва, ВДНХ), NOAA SURFRAD (Бондвилл, Пенн-Стейт), Метеорологического института
+Финляндии и NOAA ASOS (станция KCMI) не включены и загружаются программой `fetch_data.py`. В `data/derived/`
+лежат производные таблицы. Лицензия кода – MIT, данных – условия поставщиков.

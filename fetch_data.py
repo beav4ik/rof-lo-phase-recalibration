@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Загрузка исходных метеорядов в data/raw/ (в репозиторий они не входят: объём ~180 МБ, условия использования – см. README).
+"""Загрузка исходных метеорядов в data/raw/ (в репозиторий они не входят: объём ~190 МБ, условия использования – см. README).
 
 Наборы:
   meteostat  – Москва, ВДНХ (WMO 27612), почасовой ряд, один файл ~0,7 МБ;
   surfrad    – NOAA SURFRAD, Бондвилл (IL) и Пенн-Стейт (PA), суточные файлы за январь, апрель, июль, октябрь 2021 и 2022 (~164 МБ);
-  fmi        – Метеорологический институт Финляндии, 8 станций Хельсинки, t2m, 10 мин, те же месяцы 2021 года (~10 МБ).
-Запуск:  python fetch_data.py --sets meteostat surfrad fmi        (--dry-run – только показать адреса)
+  fmi        – Метеорологический институт Финляндии, 8 станций Хельсинки, t2m, 10 мин, те же месяцы 2021 года (~10 МБ);
+  asos       – NOAA ASOS 1 мин (DSI 6406), станция KCMI (Шампейн, IL), те же месяцы 2021 года (~17 МБ), пара к станции Бондвилл.
+Запуск:  python fetch_data.py --sets meteostat surfrad fmi asos   (--dry-run – только показать адреса)
 Файлы, уже лежащие на диске, не перекачиваются. Ключей и регистрации не требуется.
 """
 import argparse
@@ -24,6 +25,8 @@ SURFRAD_URL = "https://gml.noaa.gov/aftp/data/radiation/surfrad/{site}/{year}/{p
 FMI_URL = ("https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature"
            "&storedquery_id=fmi::observations::weather::multipointcoverage&bbox=24.6,60.05,25.3,60.4"
            "&parameters=t2m&timestep=10&starttime={a}&endtime={b}")
+
+ASOS_URL = "https://www.ncei.noaa.gov/pub/data/asos-onemin/6406-{year}/64060KCMI{year}{m:02d}.dat"
 
 
 def jobs(sets):
@@ -46,12 +49,15 @@ def jobs(sets):
                 b = min(a + dt.timedelta(days=7), dt.datetime(2021, m, last) + dt.timedelta(days=1)) - dt.timedelta(minutes=10)
                 out.append((FMI_URL.format(a=a.strftime("%Y-%m-%dT%H:%M:%SZ"), b=b.strftime("%Y-%m-%dT%H:%M:%SZ")),
                             RAW / "raw_multistation" / "helsinki_fmi" / f"fmi_helsinki_t2m_{a:%Y%m%d}.xml"))
+    if "asos" in sets:
+        for m in MONTHS:
+            out.append((ASOS_URL.format(year=2021, m=m), RAW / "raw_asos1min" / f"64060KCMI2021{m:02d}.dat"))
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", nargs="+", choices=["meteostat", "surfrad", "fmi"], default=["meteostat", "surfrad", "fmi"])
+    ap.add_argument("--sets", nargs="+", choices=["meteostat", "surfrad", "fmi", "asos"], default=["meteostat", "surfrad", "fmi", "asos"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     todo = jobs(args.sets)
