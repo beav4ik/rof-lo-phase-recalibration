@@ -63,9 +63,9 @@
    "single_meandB_s": 0.5307726433728662,
    "cluster100_meandB_s": 54.06276465914905,
    "single_power_s": 0.537191980292312,
-   "cluster100_power_s": 55.4765051005689,
+   "cluster100_power_s": 55.476505100568914,
    "single_p95_s": 0.35404727819504506,
-   "cluster100_p95_s": 32.50111469362168
+   "cluster100_p95_s": 32.501114693621666
   },
   "0.75": {
    "single_meandB_s": 0.6495961205541974,
@@ -73,7 +73,7 @@
    "single_power_s": 0.6614093907818612,
    "cluster100_power_s": 68.72611615368865,
    "single_p95_s": 0.4333941875422231,
-   "cluster100_p95_s": 39.77036872547657
+   "cluster100_p95_s": 39.770368725476594
   },
   "1.0": {
    "single_meandB_s": 0.7497059851144678,
@@ -87,15 +87,15 @@
    "single_meandB_s": 0.9178383209544299,
    "cluster100_meandB_s": 93.05831980935417,
    "single_power_s": 0.9515099439826395,
-   "cluster100_power_s": 100.91647005850473,
+   "cluster100_power_s": 100.91647005850474,
    "single_p95_s": 0.6120166210702013,
-   "cluster100_p95_s": 56.046814438757934
+   "cluster100_p95_s": 56.04681443875792
   },
   "2.0": {
    "single_meandB_s": 1.0602906542369415,
    "cluster100_meandB_s": 107.62118335255906,
    "single_power_s": 1.1126306386517901,
-   "cluster100_power_s": 119.86953044511003,
+   "cluster100_power_s": 119.86953044511004,
    "single_p95_s": 0.7064629970829104,
    "cluster100_p95_s": 64.63178757306993
   },
@@ -103,17 +103,17 @@
    "single_meandB_s": 1.186901213562391,
    "cluster100_meandB_s": 121.10987234571338,
    "single_power_s": 1.261133331823149,
-   "cluster100_power_s": 138.29606760639183,
+   "cluster100_power_s": 138.29606760639186,
    "single_p95_s": 0.7900895816206011,
    "cluster100_p95_s": 72.13616339484946
   },
   "3.0": {
    "single_meandB_s": 1.3027668912321968,
-   "cluster100_meandB_s": 133.9341111920141,
+   "cluster100_meandB_s": 133.93411119201406,
    "single_power_s": 1.4024056155507507,
-   "cluster100_power_s": 156.93390142711326,
+   "cluster100_power_s": 156.93390142711328,
    "single_p95_s": 0.8665954252298967,
-   "cluster100_p95_s": 78.97380981085753
+   "cluster100_p95_s": 78.97380981085752
   }
  },
  "F1_alpha": {
@@ -134,52 +134,52 @@
  "F5_vibration": {
   "rms_branch_length_difference_km_cluster100": 0.04360911505439963,
   "single_R5|tau=1.0": {
-   "mech_delay_ps_per_km": 0.032552083333333336,
+   "mech_delay_ps_per_km": 0.06510416666666667,
    "thermal_critical_ps_per_km": 0.1221558,
-   "ratio": 0.26648004706557804,
-   "phase_rad_for_rms_length_diff": 0.13908092476829811
+   "ratio": 0.5329600941311561,
+   "phase_rad_for_rms_length_diff": 0.27816184953659623
   },
   "single_R5|tau=10.0": {
-   "mech_delay_ps_per_km": 0.10293872591693944,
+   "mech_delay_ps_per_km": 0.20587745183387887,
    "thermal_critical_ps_per_km": 0.1221558,
-   "ratio": 0.8426838997160957,
-   "phase_rad_for_rms_length_diff": 0.4398125013503482
+   "ratio": 1.6853677994321914,
+   "phase_rad_for_rms_length_diff": 0.8796250027006964
   },
   "single_R5|tau=76.0": {
-   "mech_delay_ps_per_km": 0.2837824833034292,
+   "mech_delay_ps_per_km": 0.5675649666068584,
    "thermal_critical_ps_per_km": 0.1221558,
-   "ratio": 2.3231191912576334,
-   "phase_rad_for_rms_length_diff": 1.212479392078389
+   "ratio": 4.646238382515267,
+   "phase_rad_for_rms_length_diff": 2.424958784156778
   },
   "single_R5|tau=600.0": {
-   "mech_delay_ps_per_km": 1.9531250000000002,
+   "mech_delay_ps_per_km": 3.9062500000000004,
    "thermal_critical_ps_per_km": 0.1221558,
-   "ratio": 15.988802823934682,
-   "phase_rad_for_rms_length_diff": 8.344855486097888
+   "ratio": 31.977605647869364,
+   "phase_rad_for_rms_length_diff": 16.689710972195776
   },
   "cluster_Rk100|tau=1.0": {
-   "mech_delay_ps_per_km": 0.032552083333333336,
+   "mech_delay_ps_per_km": 0.06510416666666667,
    "thermal_critical_ps_per_km": 12.375885838534375,
-   "ratio": 0.002630283097148248,
-   "phase_rad_for_rms_length_diff": 0.0012130392100186023
+   "ratio": 0.005260566194296496,
+   "phase_rad_for_rms_length_diff": 0.0024260784200372046
   },
   "cluster_Rk100|tau=10.0": {
-   "mech_delay_ps_per_km": 0.10293872591693944,
+   "mech_delay_ps_per_km": 0.20587745183387887,
    "thermal_critical_ps_per_km": 12.375885838534375,
-   "ratio": 0.008317685478030398,
-   "phase_rad_for_rms_length_diff": 0.0038359667947501256
+   "ratio": 0.016635370956060797,
+   "phase_rad_for_rms_length_diff": 0.007671933589500251
   },
   "cluster_Rk100|tau=76.0": {
-   "mech_delay_ps_per_km": 0.2837824833034292,
+   "mech_delay_ps_per_km": 0.5675649666068584,
    "thermal_critical_ps_per_km": 12.375885838534375,
-   "ratio": 0.02293027642674477,
-   "phase_rad_for_rms_length_diff": 0.010575030662046996
+   "ratio": 0.04586055285348954,
+   "phase_rad_for_rms_length_diff": 0.021150061324093992
   },
   "cluster_Rk100|tau=600.0": {
-   "mech_delay_ps_per_km": 1.9531250000000002,
+   "mech_delay_ps_per_km": 3.9062500000000004,
    "thermal_critical_ps_per_km": 12.375885838534375,
-   "ratio": 0.1578169858288949,
-   "phase_rad_for_rms_length_diff": 0.07278235260111615
+   "ratio": 0.3156339716577898,
+   "phase_rad_for_rms_length_diff": 0.1455647052022323
   }
  },
  "F5_PMD": {

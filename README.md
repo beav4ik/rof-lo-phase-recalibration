@@ -38,7 +38,7 @@ python scripts/fig_modes_direct.py             # Fig. 3
 Parts of `additional_checks.py`: `thresholds`, `layout`, `limit`, `small_ell`, `large_ell`, `ensemble`,
 `calibration`, `covariance`. The number of processes is set by the variable `PROCS` (default 2).
 
-Parts of `revision_checks.py`: `correlation`, `geometry`, `direct`, `pmd`, `air`, `simple`, `series`. The parts `simple`,
+Parts of `revision_checks.py`: `correlation`, `geometry`, `direct`, `pmd`, `air`, `simple`, `series`, `point`, `scaling`, `measured`. The parts `measured`, `simple`,
 `air` and `series` need the raw series.
 
 Order constraints: `conf_percentiles.py`, `outage_probability.py`, `architectures.py`,
@@ -65,6 +65,8 @@ Scripts that save results block by block skip finished blocks on a rerun.
 | Sect. 4.2, shifted branching point, regular node layouts | `revision_checks.py geometry` | `revision_checks_geometry.json` |
 | Table 3 | `trunk_independent_drift.py` | `beta_integral_table.csv`, `beta_point_table.csv` |
 | Sect. 4.3, trunk | `delta_sensitivity.py`, `architectures.py` | `delta_sensitivity.json`, `architectures.json` |
+| Sect. 4.2, causes of the point-model bias for the cluster | `revision_checks.py point` | `revision_checks_point.json` |
+| Sect. 4.2 and 4.4, single-tier scheme with a radius of 2.5 km, cluster with a correlation radius below 100 m | `revision_checks.py scaling` | `revision_checks_scaling.json` |
 | Sect. 4.3, separate direct routes, dependence on the correlation radius and distance | `revision_checks.py direct` | `revision_checks_direct.json` |
 | Sect. 4.3, calibration error | `delta_sensitivity.py`, `additional_checks.py calibration` | `delta_sensitivity.json`, `additional_checks_calibration.json` |
 | Table 4, test rate and aerial cable | `regimes_integral.py` (+ `table4_scaling.py`) | `regimes_integral.json` |
@@ -73,14 +75,17 @@ Scripts that save results block by block skip finished blocks on a rerun.
 | Sect. 4.4, non-zero mean increment | `mean_increment.py` | `mean_increment.json` |
 | Fig. 3 | `fig_modes_direct.py` | `figures/fig_modes_direct.png` |
 | Sect. 4.5, phase noise | `noise_loss.py`, `phase_noise.py` | `noise_loss.json`, `phase_noise.json` |
-| Sect. 4.5, vibration, polarisation mode dispersion, laser wavelength | `dispersion_misc.py` | `dispersion_misc.json` |
+| Sect. 4.5, polarisation mode dispersion, laser wavelength | `dispersion_misc.py` | `dispersion_misc.json` |
+| Sect. 4.4 and 4.5, comparison with the measurements on a buried and an aerial line | `revision_checks.py measured` | `revision_checks_measured.json` |
 | Sect. 4.5, interval with polarisation mode dispersion | `revision_checks.py pmd` | `revision_checks_pmd.json` |
 | Sect. 4.6, two clusters, 10 m of exposed fibre, combined conditions | `revision_checks.py simple` | `revision_checks_simple.json` |
 | Sect. 4.6, refractive index of air on the radio paths | `revision_checks.py air` | `revision_checks_air.json` |
 
 In `dispersion_misc.json` the loss is computed without the 1/N term, and the rms difference of branch lengths is taken
 over all pairs including i = j (44 m). The manuscript applies formula (10) for N = 8 and the rms over pairs of
-different nodes, kR/3 = 47 m, so its values differ slightly from the file.
+different nodes, kR/3 = 47 m, so its values differ slightly from the file. The vibration part of this file scales the
+measured drift in proportion to the branch length. The manuscript scales it as the square root of the length, see
+`revision_checks_measured.json`.
 
 Fig. 1 is a drawing of the two schemes and contains no calculated data. `make_figures.py` draws its earlier version.
 

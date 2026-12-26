@@ -7,7 +7,10 @@ simple – оценки по формулам: два кластера с нез
 pmd – поляризационная модовая дисперсия в одноярусной схеме (п. 4.5);
 air – изменение показателя преломления воздуха на радиотрассах кластера (п. 4.6), формула (6) ITU-R P.453-14;
 series – медианы интервалов по рядам температуры при других критических отклонениях (пп. 4.4–4.6);
-series и время в частях simple и air требуют сырых рядов: python fetch_data.py --sets meteostat surfrad.
+point – почему точечная модель занижает интервал кластера: ковариации, затем собственные дисперсии (п. 4.2);
+scaling – одноярусная схема радиусом 2,5 км и кластер при радиусе корреляции меньше 100 м (пп. 4.2, 4.4);
+measured – сопоставление с измерениями: летние приращения температуры грунта за 14 сут, дрейф воздушной петли 153,6 км (пп. 4.4, 4.5);
+series, measured и время в частях simple и air требуют сырых рядов: python fetch_data.py --sets meteostat surfrad.
 Запуск: python scripts/revision_checks.py <часть>, число процессов – переменная PROCS (по умолчанию 2)
 Выход: revision_checks_<часть>.json в ZHRE_OUT."""
 import _bootstrap  # noqa: F401
@@ -182,7 +185,60 @@ def series(pool):
     return out
 
 
-PARTS = dict(correlation=correlation, geometry=geometry, direct=direct, simple=simple, pmd=pmd, air=air, series=series)
+def point(pool):
+    E, w = ensemble("кластер", scale(100000), False); K = kmat(E, .5, pool); i, j = IU; L = 1.4 * E["r"]
+    x, y = E["r"] * np.cos(E["th"]), E["r"] * np.sin(E["th"]); P = np.exp(-np.hypot(x[:, :, None] - x[:, None, :], y[:, :, None] - y[:, None, :]) / .5) * L[:, :, None] * L[:, None, :]
+    M = np.where(EYE.astype(bool), P, K)      # точечные собственные дисперсии, ковариации по (6)
+
+    def mean_tau(C):
+        q = qmat_from_K(C)[:, i, j]; f = lambda s: -10 * math.log10(1 / N + 2 / N ** 2 * np.exp(-.5 * (C_PHI * s) ** 2 * q).sum(1).mean()) - 1
+        return 2 * math.exp(brentq(lambda x: f(math.exp(x)), math.log(1e-6), math.log(30.), xtol=1e-8)) / V_ETSI
+    a, b, c = mean_tau(P), mean_tau(M), mean_tau(K)
+    return {"точечная модель, с": a, "ковариации по (6), с": b, "интегральная модель, с": c, "ковариации": b / a, "затем собственные дисперсии": c / b, "вместе": c / a}
+
+
+def scaling(pool):
+    out = {}
+    for R in (5., 2.5):
+        E = cluster_ens_xy(N, R, 100000, SEED["одноярусная"]); n = scale(20000); E = {k: (v[:n] if isinstance(v, np.ndarray) else v) for k, v in E.items()}; E["n"] = n
+        out[f"одноярусная, R = {R:g} км"] = tau95(kmat(E, .5, pool), np.full((n, N), 1 / N))
+    E, w = ensemble("кластер", scale(100000), True)
+    for ell in (.1, .07, .05, .02): out[f"кластер, ell = {ell * 1000:.0f} м"] = tau95(kmat(E, ell, pool), w)
+    return out
+
+
+def measured(pool):
+    import pandas as pd, temperature_stats as ts
+    from scipy.interpolate import CubicSpline
+    al = 39.; g = lambda x: math.sqrt(2 * (x - 1 + math.exp(-x))) / x      # пс/(км К), корень из (7)
+    s = ts.load_meteostat(); G = pd.date_range(s.index[0], s.index[-1], freq="1h"); x = s.reindex(G).interpolate(limit_direction="both").values.astype(float); cut = 90 * 24; sl = slice(cut, len(G) - cut)
+    mo = G.month.values[sl]; H = 14 * 24; su = np.isin(mo[:-H], (6, 7, 8)) & np.isin(mo[H:], (6, 7, 8)); out = {}
+    for name in ("грунт_базовый", "грунт_консервативный"):
+        p = ts.SOILS[name]; y = ts.soil_filter(x, 3600., p["kappa"], p["z"])[sl]; d = np.abs(y[H:] - y[:-H]) * al
+        out[f"{name}, 14 сут, пс/км, 5 / 50 / 95 %"] = {"лето": np.percentile(d[su], (5, 50, 95)).tolist(), "все сезоны": np.percentile(d, (5, 50, 95)).tolist(), "лето, усреднение на 8,5 км": (np.percentile(d[su], (5, 50, 95)) * g(17.)).tolist()}
+    U = np.array([1.6, 13., 100.])
+    for tc in (120., 730.):
+        A = []
+        for st, pr in (("Bondville_IL", "bon"), ("Penn_State_PA", "psu")):
+            for yr in (2021, 2022):
+                for m in (1, 4, 7, 10):
+                    v = ts.clean_segment(ts.load_surfrad_month(st, pr, yr, m)).values.astype(float); bad = ~np.isfinite(v)
+                    y = ts.first_order_filter(pd.Series(v).interpolate(limit_direction="both").values, 60., tc); y[:120] = np.nan
+                    for i in np.flatnonzero(bad): y[i:i + 120] = np.nan
+                    ok = np.isfinite(y); seg = np.flatnonzero(np.diff(np.r_[0, ok.astype(int), 0])); t = np.arange(len(y)) * 60.; acc = np.zeros(len(U)); n = 0
+                    for a, b in zip(seg[::2], seg[1::2]):
+                        if b - a < 30: continue
+                        cs = CubicSpline(t[a:b], y[a:b]); q = t[a:b - 2]; acc += [np.sum((cs(q + u) - cs(q)) ** 2) for u in U]; n += len(q)
+                    A.append(np.sqrt(acc / n))
+        med = np.median(A, 0)
+        for u, v in zip(U, med): out[f"тепловой дрейф петли 2 x 76,8 км, {tc:.0f} с, лаг {u:g} с, пс"] = {f"ell = {l:g} км": v * al * 153.6 * g(76.8 / l) for l in (.5, 2., 6.)}
+    for u, sy in ((1.6, 2e-11), (13., 4.5e-12), (100., 1e-12)):      # Gozzard et al. 2017, рис. 3, петля 153,6 км, для 100 с порядок величины
+        d = sy * u * 1e12; out[f"измерено на петле за {u:g} с, пс"] = d
+        for nm, L in (("5 км", 5.), ("140 м", .14)): out[f"перенос на ветвь {nm} за {u:g} с, пс"] = [d / 2 * math.sqrt(L / 76.8), d * math.sqrt(L / 153.6)]
+    return out
+
+
+PARTS = dict(correlation=correlation, geometry=geometry, direct=direct, simple=simple, pmd=pmd, air=air, series=series, point=point, scaling=scaling, measured=measured)
 if __name__ == "__main__":
     for what in sys.argv[1:] or ["нет части"]:
         if what not in PARTS: sys.exit("части: " + ", ".join(PARTS))

@@ -68,10 +68,10 @@ for al in (31.2, 39.0, 46.8):
     fa[str(al)] = dict(single_s=tau_etsi(sigma_star(L, z, "meandB", 1.0, alpha=al, N=8)), cluster100_s=tau_etsi(cluster_sigma_star(E, "meandB", 1.0, True, alpha=al)))
 out["F1_alpha"] = fa
 out["F1_note"] = "tau* ∝ 1/alpha точно (sigma* alpha = const), поэтому +-20 % по alpha дают tau*/1,2 и tau*/0,8 (-17 %, +25 %)"
-# --- вибрация воздушного кабеля (Gozzard 2017: sigma_y ~ 1e-11 при 1 с, ~1e-12 свыше 100 с; трасса 2x153,6 км)
+# --- вибрация воздушного кабеля (Gozzard 2017: sigma_y ~ 1e-11 при 1 с, ~1e-12 свыше 100 с; петля 153,6 км = 2x76,8 км)
 def mech_ps_per_km(tau):
     sy = 1e-11 * tau ** -0.5 if tau <= 100.0 else 1e-12
-    return sy * tau / 307.2 * 1e12
+    return sy * tau / 153.6 * 1e12
 mech = {}
 Ls = cluster_ens(8, 0.1, 0.5, scale(40000), 101)["L"]
 Lr = float(np.sqrt(np.mean((Ls[:, :, None] - Ls[:, None, :]) ** 2)))   # rms разности длин ветвей, км
